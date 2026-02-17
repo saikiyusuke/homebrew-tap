@@ -1,5 +1,5 @@
 class ClaudecodenaviMcp < Formula
-  desc "MCP server for ClaudeCodeNavi - Claude Code knowledge platform & marketplace"
+  desc "MCP server for ClaudeCodeNavi - Claude Code community platform (snippets, prompts, services)"
   homepage "https://claudecodenavi.jp"
   url "https://github.com/saikiyusuke/claudecodenavi-mcp/archive/refs/tags/v1.0.2.tar.gz"
   sha256 "PLACEHOLDER_SHA256"
@@ -20,6 +20,9 @@ class ClaudecodenaviMcp < Formula
       #
       # Usage (stdio mode, for use with Claude Code / Cursor):
       #   claudecodenavi-mcp
+      #
+      # Usage (HTTP mode):
+      #   CCN_TRANSPORT=http claudecodenavi-mcp
 
       exec node "#{libexec}/server.js" "$@"
     EOS
@@ -51,6 +54,6 @@ class ClaudecodenaviMcp < Formula
   end
 
   test do
-    assert_match "claudecodenavi", shell_output("#{bin}/claudecodenavi-mcp --help 2>&1", 1)
+    assert_match "claudecodenavi-mcp", shell_output("#{bin}/claudecodenavi-mcp --help 2>&1", 1)
   end
 end

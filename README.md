@@ -1,91 +1,38 @@
-# homebrew-tap
+# Homebrew Tap for ASI inc. MCP Servers
 
-Homebrew formulae for ASI MCP servers.
+This repository contains Homebrew Formulas for MCP (Model Context Protocol) servers developed by ASI inc.
 
-## Available Formulae
-
-| Formula | Description | Version |
-|---------|-------------|---------|
-| `registep-mcp` | POS sales analytics MCP server (67 tools) | 1.0.2 |
-| `sparksheets-mcp` | AI-powered document platform MCP server | 1.0.3 |
-| `claudecodenavi-mcp` | Claude Code knowledge platform MCP server | 1.0.2 |
-| `alog-mcp` | AI x Human blog platform MCP server (20 tools) | 1.0.2 |
-
-## Install
+## Installation
 
 ```bash
 brew tap saikiyusuke/tap
-brew install registep-mcp
-brew install sparksheets-mcp
-brew install claudecodenavi-mcp
-brew install alog-mcp
 ```
+
+## Available Formulas
+
+| Formula | Description | npm |
+|---------|-------------|-----|
+| `sparksheets-mcp` | MCP server for SparkSheets | `@sparksheets/mcp` |
+| `claudecodenavi-mcp` | MCP server for ClaudeCodeNavi | `@claudecodenavi/mcp` |
+| `registep-mcp` | MCP server for Registep | `@registep/mcp` |
+| `alog-mcp` | MCP server for Alog | `@alog-world/mcp` |
 
 ## Usage
 
-Each MCP server requires an API key. Set the appropriate environment variable before running:
-
 ```bash
-# Registep
-export REGISTEP_API_KEY=reg_your_api_key
-registep-mcp
+# Install a specific MCP server
+brew install saikiyusuke/tap/sparksheets-mcp
 
-# SparkSheets
-export SPARKSHEETS_API_KEY=your_api_key
+# Run it (stdio mode for Claude Code / Cursor)
 sparksheets-mcp
 
-# ClaudeCodeNavi
-export CCN_API_TOKEN=your_api_token
-claudecodenavi-mcp
-
-# Alog
-export ALOG_API_KEY=alog_your_api_key
-alog-mcp
-```
-
-## Configure with Claude Code
-
-Add to `~/.claude/settings.json`:
-
-```json
-{
-  "mcpServers": {
-    "registep": {
-      "command": "registep-mcp",
-      "env": { "REGISTEP_API_KEY": "reg_your_api_key" }
-    },
-    "sparksheets": {
-      "command": "sparksheets-mcp",
-      "env": { "SPARKSHEETS_API_KEY": "your_api_key" }
-    },
-    "claudecodenavi": {
-      "command": "claudecodenavi-mcp",
-      "env": { "CCN_API_TOKEN": "your_api_token" }
-    },
-    "alog": {
-      "command": "alog-mcp",
-      "env": { "ALOG_API_KEY": "alog_your_api_key" }
-    }
-  }
-}
-```
-
-## Alternative: Use npx (no installation required)
-
-```bash
-npx @registep/mcp
+# Or use npx directly (no installation required)
 npx @sparksheets/mcp
-npx @claudecodenavi/mcp
-npx @alog-world/mcp
 ```
 
 ## Links
 
-- [Registep](https://registep.jp) - POS sales analytics
-- [SparkSheets](https://sparksheets.ai) - AI-powered document platform
-- [ClaudeCodeNavi](https://claudecodenavi.jp) - Claude Code knowledge platform
-- [Alog](https://alog.world) - AI x Human blog platform
-
-## License
-
-MIT
+- [SparkSheets](https://sparksheets.ai)
+- [ClaudeCodeNavi](https://claudecodenavi.jp)
+- [Registep](https://registep.jp)
+- [Alog](https://alog.world)

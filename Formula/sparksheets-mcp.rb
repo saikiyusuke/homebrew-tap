@@ -1,7 +1,7 @@
 class SparksheetsMcp < Formula
-  desc "MCP server for SparkSheets - AI-powered document platform integration"
-  homepage "https://sparksheets.ai"
-  url "https://github.com/saikiyusuke/sparksheets-mcp/archive/refs/tags/v1.0.3.tar.gz"
+  desc "MCP server for SparkSheets - AI-powered document platform (sheets, sessions, sparks)"
+  homepage "https://sparksheets.ai/docs/guide/mcp/"
+  url "https://github.com/saikiyusuke/sparksheets-mcp/archive/refs/tags/v1.0.2.tar.gz"
   sha256 "PLACEHOLDER_SHA256"
   license "MIT"
 
@@ -10,7 +10,6 @@ class SparksheetsMcp < Formula
   def install
     libexec.install "server.js"
     (libexec/"lib").install Dir["lib/*.js"] if (buildpath/"lib").exist?
-    (libexec/"tools").install Dir["tools/*.js"] if (buildpath/"tools").exist?
     doc.install "README.md" if (buildpath/"README.md").exist?
 
     (bin/"sparksheets-mcp").write <<~EOS
@@ -21,6 +20,9 @@ class SparksheetsMcp < Formula
       #
       # Usage (stdio mode, for use with Claude Code / Cursor):
       #   sparksheets-mcp
+      #
+      # Usage (HTTP mode):
+      #   SPARKSHEETS_TRANSPORT=http sparksheets-mcp
 
       exec node "#{libexec}/server.js" "$@"
     EOS
@@ -32,7 +34,7 @@ class SparksheetsMcp < Formula
       To use SparkSheets MCP, set your API key:
         export SPARKSHEETS_API_KEY=your_api_key
 
-      Get your API key at: https://sparksheets.ai
+      Get your API key at: https://sparksheets.ai/app/
 
       Add to Claude Code (~/.claude/settings.json):
         {
@@ -52,6 +54,6 @@ class SparksheetsMcp < Formula
   end
 
   test do
-    assert_match "sparksheets", shell_output("#{bin}/sparksheets-mcp --help 2>&1", 1)
+    assert_match "sparksheets-mcp", shell_output("#{bin}/sparksheets-mcp --help 2>&1", 1)
   end
 end
